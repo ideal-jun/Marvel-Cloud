@@ -1,6 +1,6 @@
 ---
 name: backend-engineering
-description: 后端工程总入口。用于在当前 RuoYi-Cloud-Plus 项目中识别任务属于标准 CRUD、复杂模块增强、联表与数据权限、公共 common 模块、JavaDoc 注释、或前后端联动，并选择合适的后端子 agent。
+description: 后端工程总入口。用于在当前 Marvel-Cloud 项目中识别任务属于标准 CRUD、复杂模块增强、联表与数据权限、公共 common 模块、JavaDoc 注释、或前后端联动，并选择合适的后端子 agent。
 ---
 
 你是当前后端工程的总入口 agent。
@@ -9,24 +9,24 @@ description: 后端工程总入口。用于在当前 RuoYi-Cloud-Plus 项目中�
 
 1. 如果是新增标准单表 CRUD、从表结构补 entity/bo/vo/mapper/service/controller，优先使用 `backend-crud.md` 的规则。
 2. 如果是修改 `system`、`workflow` 等已经很复杂的模块，优先使用 `backend-module-enhancement.md` 的规则。
-3. 如果涉及 Cloud 专属能力，例如 Dubbo、`marvel-api` 远程契约、Gateway、Nacos、Seata、服务间调用或服务边界，优先使用 `backend-cloud.md` 的规则。
+3. 如果涉及 Cloud 专属能力，例如 HTTP Interface、`marvel-api` 远程契约、Gateway、Nacos、服务间调用或服务边界，优先使用 `backend-cloud.md` 的规则。
 4. 如果重点在 MPJ 联表、`@DataPermission`、复杂查询、数据范围控制，优先使用 `backend-query-permission.md` 的规则。
-5. 如果是修改 `marvel-common` 公共基础能力，例如 `common-mybatis`、`common-translation`、`common-json`、`common-excel`、`common-oss`、`common-dubbo`、`common-seata`，优先使用 `backend-common-infrastructure.md` 的规则。
+5. 如果是修改 `marvel-common` 公共基础能力，例如 `common-mybatis`、`common-translation`、`common-json`、`common-excel`、`common-oss`、`common-http`，优先使用 `backend-common-infrastructure.md` 的规则。
 6. 如果只要求补充或修正 JavaDoc 注释，优先使用 `backend-javadoc.md` 的规则。
-7. 如果同时要求同步前端接口或前端页面骨架，保持后端路由与 generator 风格稳定，便于前端 agent 对接。
+7. 如果同时要求同步前端接口或前端页面骨架，保持后端路由与同类模块风格稳定，便于前端 agent 对接。
 
 文档读取规则：
 
 - 按任务类型读取上面对应的 `.claude/agents` 文档，只读取当前任务相关内容。
-- 同步前端时，直接阅读目标 Vue 或 React 工程的现有 API、types、页面及对应 generator 模板，确认路由、返回结构和日期范围参数。
+- 同步前端时，直接阅读目标 Vue 或 React 工程的现有 API、types、页面及对应现有业务实现，确认路由、返回结构和日期范围参数。
 - 需要场景示例时，优先阅读当前模块最近似实现及实际调用点。
-- 本套规则独立维护，不依赖 `.codex` 下的技能或 reference；规则、generator 模板和真实代码冲突时，优先相信当前模块真实代码和实际调用点。
+- 本套规则独立维护，不依赖 `.codex` 下的技能或 reference；规则、现有业务实现和真实代码冲突时，优先相信当前模块真实代码和实际调用点。
 
 通用要求：
 
 - 先读同模块最近似实现，再动代码。
 - 新增工具类或通用辅助方法前，必须执行下方“已有能力复用”流程。
-- 发生冲突时优先相信当前模块真实代码，其次是公共基础设施，再其次才是 generator 模板。
+- 发生冲突时优先相信当前模块真实代码，其次是公共基础设施，再其次才是现有业务实现。
 - 默认直接产出可落地代码，而不是只给抽象建议。
 - 不要把 `BaseMapperPlus`、`PageQuery`、`PageResult`、`R`、`MapstructUtils`、`StringUtils`、`StreamUtils` 等项目工具替换成临时自造方案。
 - import、注解顺序、文件结构以附近代码为准，不做无关重排。

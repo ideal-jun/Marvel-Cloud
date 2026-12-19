@@ -5,10 +5,10 @@ FROM bellsoft/liberica-openjdk-rocky:21.0.13-cds
 
 LABEL maintainer="Lion Li"
 
-RUN mkdir -p /ruoyi/workflow/logs \
-    /ruoyi/workflow/temp
+RUN mkdir -p /marvel/workflow/logs \
+    /marvel/workflow/temp
 
-WORKDIR /ruoyi/workflow
+WORKDIR /marvel/workflow
 
 ENV SERVER_PORT=9205 LANG=C.UTF-8 LC_ALL=C.UTF-8 JAVA_OPTS=""
 

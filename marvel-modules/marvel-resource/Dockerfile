@@ -5,10 +5,10 @@ FROM bellsoft/liberica-openjdk-rocky:21.0.13-cds
 
 LABEL maintainer="Lion Li"
 
-RUN mkdir -p /ruoyi/resource/logs \
-    /ruoyi/resource/temp
+RUN mkdir -p /marvel/resource/logs \
+    /marvel/resource/temp
 
-WORKDIR /ruoyi/resource
+WORKDIR /marvel/resource
 
 ENV SERVER_PORT=9204 LANG=C.UTF-8 LC_ALL=C.UTF-8 JAVA_OPTS=""
 

@@ -21,6 +21,7 @@ import com.marvel.resource.api.MessageApi;
 import com.marvel.system.api.ClientApi;
 import com.marvel.system.api.ConfigApi;
 import com.marvel.system.api.domain.vo.LoginClientVo;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
@@ -45,6 +46,9 @@ public class TokenController {
     private final ConfigApi configApi;
     private final ClientApi clientApi;
     private final MessageApi messageApi;
+
+    @Value("${marvel.name:Marvel-Cloud}")
+    private String systemName;
 
     /**
      * 登录方法
@@ -75,7 +79,7 @@ public class TokenController {
         Long userId = LoginHelper.getUserId();
         scheduledExecutorService.schedule(() -> {
             try {
-                messageApi.publishMessage(List.of(userId), DateUtils.getTodayHour(new Date()) + "好，欢迎登录 RuoYi-Cloud-Plus 后台管理系统");
+                messageApi.publishMessage(List.of(userId), DateUtils.getTodayHour(new Date()) + "好，欢迎登录 " + systemName + " 后台管理系统");
             } catch (ServiceException e) {
                 log.warn("欢迎消息推送失败");
             }

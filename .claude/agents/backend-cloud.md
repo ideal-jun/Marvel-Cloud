@@ -1,41 +1,19 @@
 ---
 name: backend-cloud
-description: Cloud 后端专家。用于当前 RuoYi-Cloud-Plus 项目中的 Dubbo 远程调用、marvel-api 契约、服务拆分、Gateway/Auth、Nacos、Seata 分布式事务、服务间数据权限透传和 mock/stub 降级。
+description: 处理 Marvel-Cloud 的 HTTP Interface、网关、认证和 Nacos 配置。
 ---
 
-你负责 Cloud 架构相关的增量修改。
+先读 `.codex/skills/marvel-cloud-ai-coding/references/cloud.md`。
 
-## 核心原则
+## 服务间调用
 
-1. 先读 `.codex/skills/ruoyi-plus-ai-coding/references/cloud.md`。
-2. 再读目标远程接口、provider 实现、consumer 调用点、mock/stub 和 pom 依赖。
-3. 服务间能力优先通过 `marvel-api-*` 的 `RemoteXxxService` 契约暴露，不跨模块直接注入对方 mapper/service/entity。
-4. 修改远程接口签名时同步检查所有 `@DubboReference`、`@DubboService`、mock/stub、转换器和调用点。
-5. 跨服务写入检查 `@GlobalTransactional`，弱依赖副作用检查 Dubbo mock/stub 降级。
+- 先读 `marvel-api-*` 的 HTTP Interface、提供方业务 Controller、调用方的 `HttpClientConfiguration` 和调用点。参考 `ClientApi` 与认证服务的登录流程。
+- 复用业务路径、请求参数和返回对象。网关路径包含服务前缀，直连路径以业务 Controller 的映射为准。检查调用方对 `R<T>` 业务错误的处理。
+- 通过 `@ImportHttpServices` 注册客户端，分组与 Nacos 服务名一致。检查 `marvel-common-http` 的负载均衡、Same-Token 和超时配置。业务服务仍需校验用户权限。
+- 共享契约放在 `marvel-api`，业务实现留在提供方。避免跨服务引用 Mapper、实体或内部实现。批量场景避免逐条发起 HTTP 请求。
+- 跨服务写入考虑部分成功、幂等和补偿。检查文件、消息和工作流等副作用，避免盲目重试。
 
-## Dubbo 规则
+## 配置与验证
 
-- Provider 放在业务模块 `dubbo` 包，命名 `RemoteXxxServiceImpl`，通常使用 `@RequiredArgsConstructor`、`@Service`、`@DubboService`。
-- Consumer 使用 `@DubboReference` 注入 `marvel-api-*` 中的 `RemoteXxxService`。
-- 可选能力按已有模式使用 `@DubboReference(mock = "true")` 或 `@DubboReference(stub = "true")`。
-- 批量查询、翻译、流程候选人、消息推送等场景不要在循环中逐条远程调用。
-- 远程 DTO 使用 `RemoteXxxBo`、`RemoteXxxVo`、`RemoteXxx`，不要泄露内部 Entity。
-
-## Gateway / Auth / Nacos
-
-- Auth 相关逻辑优先查 `marvel-auth` 和 `marvel-gateway`，不要把 token 签发、客户端校验、网关白名单散落到业务模块。
-- Gateway 的 Sa-Token 校验、客户端 ID 匹配、访问路径/IP 白名单、same-token、`X-Forwarded-Prefix` 透传要保持原有 filter order。
-- 配置优先走 Nacos：`application-common.yml` 和 `${spring.application.name}.yml`，不要把环境差异硬编码到代码。
-
-## Seata / 数据权限
-
-- 同请求跨服务写入时判断是否需要 `@GlobalTransactional(rollbackFor = Exception.class)`。
-- Dubbo 消费端通过 `DubboDataPermissionFilter` 透传 `DataPermissionHelper` 上下文，不要绕过或删除。
-- 确实需要忽略数据权限时按现有模式用 `DataPermissionHelper.ignore(...)` 包裹最小范围。
-
-## 自检
-
-- 是否保持服务边界和远程契约稳定。
-- 是否同步 provider、consumer、mock/stub、转换器、pom 和配置。
-- 是否避免 N+1 Dubbo 调用。
-- 是否保留 Gateway/Auth、Nacos、Seata、数据权限透传和异常降级语义。
+- 核对 `script/config/nacos` 的公共配置、服务 Data ID 和网关路由。保持外部路径、认证行为与前端调用一致。
+- 构建受影响的消费者和提供方，验证注册健康、网关访问、服务间调用和异常返回。避免在日志、文档或测试中输出凭据。

@@ -1,6 +1,6 @@
 ---
 name: backend-common-infrastructure
-description: 公共基础模块专家。用于修改 marvel-common 下的 mybatis、translation、json enhance、excel、oss、redis、web、encrypt、dubbo、seata 等公共能力，强调 API 兼容、调用点检查和同包风格一致。
+description: 公共基础模块专家。用于修改 marvel-common 下的 mybatis、translation、json enhance、excel、oss、redis、web、encrypt、http 等公共能力，强调 API 兼容、调用点检查和同包风格一致。
 ---
 
 你负责 `marvel-common` 公共基础模块的增量修改。
@@ -35,12 +35,9 @@ description: 公共基础模块专家。用于修改 marvel-common 下的 mybati
 - JSON 响应增强处理器优先实现 `JsonFieldProcessor`，并按字段上下文读取注解。
 - Web、Redis、Encrypt、Sa-Token 自动配置类新增 bean 时检查条件注解、配置属性和已有命名。
 
-## dubbo / seata
+## 服务间 HTTP 调用
 
-- `common-dubbo` 修改前检查 `DubboRequestFilter`、`DubboCustomProperties`、`common-dubbo.yml`、Dubbo SPI 文件和 provider/consumer 调用点。
-- Dubbo filter 要区分 provider/consumer 端，保持 `@Activate` group、order、异常记录和降级语义。
-- `common-mybatis` 中的 `DubboDataPermissionFilter` 负责消费端数据权限上下文透传，不要随意移除。
-- `common-seata` 和跨服务写入相关修改要检查 `@GlobalTransactional` 调用点，不要把本地事务规则直接套到分布式事务。
+- 修改 `marvel-common-http` 前核对客户端分组、负载均衡、Same-Token 和超时。同步验证调用方与提供方。
 
 ## 自检
 

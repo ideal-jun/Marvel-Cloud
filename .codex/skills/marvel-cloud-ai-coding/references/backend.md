@@ -2,8 +2,6 @@
 
 ## 优先参考的代码来源
 
-- `marvel-modules/ruoyi-gen/src/main/resources/fm/java/*.ftl`
-- `marvel-modules/ruoyi-demo/...`
 - `marvel-modules/marvel-system/...`
 - `marvel-modules/marvel-workflow/...`
 - `marvel-api/...`
@@ -17,7 +15,7 @@
 
 1. 当前业务模块下最近似实现。
 2. 当前仓库公共能力模块中的统一约定。
-3. generator 模板。
+3.现有业务实现。
 4. 通用 Spring / MyBatis-Plus 默认习惯。
 
 如果规则冲突，优先相信当前仓库真实代码。
@@ -48,7 +46,7 @@
 - 实现 `Serializable`。
 - 添加 `@AutoMapper(target = Entity.class, reverseConvertGenerate = false)`。
 - 请求专用字段、查询专用字段放在 BO 中，包括 `params`。
-- 在生成器或附近代码已有分组校验时，继续使用：`AddGroup`、`EditGroup`、`QueryGroup`。
+- 在同类代码已有分组校验时，继续使用：`AddGroup`、`EditGroup`、`QueryGroup`。
 - `@Xss`、`@Email`、`@Size`、`@NotBlank`、`@NotNull` 要按真实业务语义添加，不要一股脑全套上。
 - 查询存在日期范围或扩展条件时，保留 `params = new HashMap<>()`。
 
@@ -56,7 +54,7 @@
 
 - 实现 `Serializable`。
 - 添加 `@AutoMapper(target = Entity.class)`。
-- 生成器风格的导出对象通常带 `@ExcelIgnoreUnannotated`。
+- 单表的导出对象通常带 `@ExcelIgnoreUnannotated`。
 - `@ExcelProperty`、`@ExcelDictFormat`、`ExcelDictConvert`、`@ExcelRequired`、`@ExcelNotation`、`@DateTimeFormat` 只在导入导出场景下使用。
 - 如果附近代码会把 ID 翻译成展示字段，沿用 `@Translation(type = TransConstant.USER_ID_TO_NAME, mapper = "createBy")` 这类写法。
 - 展示型派生字段放在 VO，不放在 Entity。
@@ -92,17 +90,17 @@
 ## Service 规则
 
 - 类声明通常是 `@RequiredArgsConstructor`、`@Service`，按需补 `@Slf4j`。
-- 手写 mapper 注入字段使用具体业务短名；代码生成器模板按类名首字母小写命名。
+- 手写 mapper 注入字段使用具体业务短名；同类业务实现按类名首字母小写命名。
 - 命名时去掉清晰的模块/系统前缀后使用 lowerCamel + `Mapper`，例如 `SysRoleMapper` -> `roleMapper`、`SysDictDataMapper` -> `dictDataMapper`。
 - 如果去掉前缀会产生歧义或命名冲突，保留必要前缀。
 - 读操作通常返回 `Vo`、`List<Vo>` 或 `PageResult<Vo>`。
 - BO 转实体用 `MapstructUtils.convert(bo, Entity.class)`。
-- 查询条件优先返回 `LambdaQueryWrapper`；新增 generator 风格代码优先用 `QueryBuilder.lambda(Entity.class)`，老模块已有 `Wrappers.lambdaQuery()` 时可继续保持。
+- 查询条件优先返回 `LambdaQueryWrapper`；新增代码优先用 `QueryBuilder.lambda(Entity.class)`，老模块已有 `Wrappers.lambdaQuery()` 时可继续保持。
 - 字符串和空值条件优先用 `eqIfText`、`likeIfText`、`eqIfPresent`、`inIfNotEmpty`、`betweenParams` 等项目扩展；老代码已有直接 `StringUtils.isNotBlank(...)` 和 null 判断时可增量保持。
 - 分页查询优先采用：
   `Page<Vo> result = entityMapper.selectVoPage(pageQuery.build(), lqw);`
   `return PageResult.build(result.getRecords(), result.getTotal());`
-- 生成器风格模块保留 `validEntityBeforeSave(...)` 这种扩展点。
+- 单表模块保留 `validEntityBeforeSave(...)` 这种扩展点。
 - 多表写操作使用 `@Transactional(rollbackFor = Exception.class)`。
 - 明确的业务失败，尤其是权限、数据完整性、删除校验，使用 `ServiceException`。
 - 不要绕过模块现有的数据权限、角色校验、删除前校验。
@@ -123,9 +121,9 @@
 
 ### 查询逻辑建议
 
-- 单表查询优先返回 `LambdaQueryWrapper`，生成器风格优先通过 `QueryBuilder.lambda(Entity.class).build()` 构造。
+- 单表查询优先返回 `LambdaQueryWrapper`，单表优先通过 `QueryBuilder.lambda(Entity.class).build()` 构造。
 - 条件判断直接放在 wrapper 链式条件上，不要额外写大量 if 套壳。
-- 日期范围统一从 `bo.getParams()` 取 begin/end；生成器默认使用 `betweenParams(Entity::getField, params, "beginField", "endField")`。
+- 日期范围统一从 `bo.getParams()` 取 begin/end；参考现有用法 `betweenParams(Entity::getField, params, "beginField", "endField")`。
 - 复杂联表查询优先查同模块是否已有 MPJ 风格可复用；新写法优先用 `QueryBuilder.lambdaJoin("u", Entity.class)`。
 
 ### 写入逻辑建议
@@ -140,7 +138,7 @@
 - 类上通常带 `@Validated`、`@RestController`、`@RequiredArgsConstructor`、`@RequestMapping`。
 - 返回值使用 `R<T>` 或 `R<Void>`。
 - 标准 CRUD 接口通常是：`GET /list`、`POST /export`、`GET /{id}`、`POST`、`PUT`、`DELETE /{ids}`。
-- 树表接口通常不分页，`list` 返回 `R<List<Vo>>`；导出路由以目标模块或 generator 模板为准，旧 demo 树表存在 `GET /export`，新版生成器通常是 `POST /export`。
+- 树表接口通常不分页，`list` 返回 `R<List<Vo>>`；导出路由以目标模块或现有业务实现为准。
 - `@SaCheckPermission` 权限格式遵循 `${module}:${business}:${action}`。
 - 写操作、导入导出接口通常加 `@Log(title = "...", businessType = BusinessType.X)`。
 - 附近接口已有防重时，写接口继续使用 `@RepeatSubmit`。
@@ -177,10 +175,10 @@
 
 ## Cloud 服务规则
 
-- 涉及 Dubbo、`marvel-api` 远程契约、Gateway、Nacos、Seata 或服务间调用时，同时读取 [cloud.md](cloud.md)。
-- Cloud 服务间调用优先通过 `RemoteXxxService` + `@DubboReference` / `@DubboService`，不要跨模块直接注入其他服务的 mapper/service。
-- 远程接口、远程 BO/VO/domain、mock/stub 放在 `marvel-api-*`；业务实现放在对应业务模块 `dubbo` 包。
-- 跨服务写入检查 `@GlobalTransactional(rollbackFor = Exception.class)`；弱依赖远程调用检查是否需要 `mock = "true"` 或 `stub = "true"` 降级。
+- 涉及 HTTP Interface、`marvel-api` 远程契约、Gateway、Nacos 或服务间调用时，同时读取 [cloud.md](cloud.md)。
+- 服务间通过 `marvel-api-*` 中的 HTTP Interface 复用业务 Controller，避免跨模块注入其他服务的 Mapper。
+- 共享接口和请求、响应对象放在 `marvel-api-*`，业务实现留在提供方。
+- 跨服务写入检查超时、幂等、补偿及数据权限。
 
 ## common-mybatis 规则
 
@@ -224,14 +222,14 @@
 
 ## 前后端联动规则
 
-- 新增后端接口时，路径和权限前缀尽量保持 generator 约定，方便前端目录和 API 命名同步。
+- 新增后端接口时，路径和权限前缀尽量保持同类模块约定，方便前端目录和 API 命名同步。
 - 新增日期范围查询时，记得保留 `bo.params` 结构，避免前端 `addDateRange` 无法对接。
 - 导出接口通常保持 `POST /export` 风格，便于前端直接复用现有下载逻辑。
 - 批量删除接口通常使用 `DELETE /{ids}`，便于前端直接传数组或逗号串。
 
-## 生成器优先模式
+## 标准单表结构
 
-从零新增 CRUD 时，优先对齐生成器默认方法集合：
+从零新增 CRUD 时，优先对齐同类模块的方法集合：
 
 - `queryById`
 - `queryPageList`
@@ -249,7 +247,7 @@
 - Excel 导入导出监听器
 - 关联表维护逻辑
 
-## 什么时候优先看 generator
+## 什么时候优先看 同类模块
 
 - 新增一个标准单表 CRUD 时。
 - 只有表结构和基本接口需求，没有现成业务模块可参考时。
@@ -267,7 +265,7 @@
 - 不要给新的管理接口漏掉权限注解。
 - 没有明确必要时，不要从 `BaseMapperPlus` 风格退回手工映射。
 - 前端查询页用了日期范围时，不要删掉后端 `params` 相关处理。
-- 不要把 `marvel-system` 这类复杂逻辑强行简化成生成器式单表 CRUD。
+- 不要把 `marvel-system` 这类复杂逻辑强行简化成简单单表 CRUD。
 
 ## 交付前自检
 
@@ -277,4 +275,4 @@
 - BO / VO / Entity 职责是否清晰。
 - 分页、查询、删除校验是否与前端对得上。
 - 权限、日志、防重、事务是否遗漏。
-- 是否只是 generator 裸产物，如果是，需要继续补齐同模块已有增强。
+- 是否遗漏了业务校验，如果是，需要继续补齐同模块已有增强。

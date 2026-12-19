@@ -2,11 +2,9 @@
 
 ## 优先参考的代码来源
 
-- `marvel-modules/ruoyi-gen/src/main/resources/fm/vue/*.ftl`
-- `marvel-modules/ruoyi-gen/src/main/resources/fm/react/*.ftl`
 - 前端工程中与目标模块最接近的现有页面
 
-当前 boot4 仓库通常只含后端与 generator 前端模板；如果前端工程不在当前 root，先以 generator 模板约定为准，再对照用户提供的前端目录或相邻仓库。
+配套前端位于同级目录 `marvel-admin-vuetify`。先阅读前端 AGENTS.md 和对应页面，再对照后端契约。
 
 ## API 文件规则
 
@@ -37,7 +35,7 @@
 
 - 使用 `<script setup lang="ts">`。
 - 常见 import 来自本模块 API 和本地 `types`。
-- 新版生成器优先使用 hooks：`useLoading`、`useSearchToggle`、`useSearchReset`、`useTableSelection`、`useFormDialog`，日期范围使用 `useDateRangeQuery`。
+- 检索前端已有 hooks，表格列和服务端分页分别复用 useProColumns、useProPagination。
 - 字典通常通过 `toRefs<any>(useDict(...))` 解构。
 - 常见状态包括：列表数组、`loading`、`buttonLoading`、`showSearch`、`ids`、`single`、`multiple`、`total`。
 - 查询和表单状态通常放在 `reactive<PageData<Form, Query>>({...})` 中，并通过 `toRefs(data)` 暴露。
@@ -58,7 +56,7 @@
 
 ## 模板结构规则
 
-- 优先保持生成器的页面布局结构：搜索区卡片、表格区卡片、工具栏、分页、弹窗表单。
+- 管理页使用 ListPageLayout，筛选放在 #search，表格使用 ProTable，弹层放在 #overlay。
 - 保留 `v-hasPermi="['module:business:add']"` 这类权限指令。
 - 继续使用仓库已有组件：`right-toolbar`、`pagination`、`dict-tag`、`image-preview`、`image-upload`、`file-upload`、`editor`。
 - 已有页面对时间列使用 `parseTime` 时，新页面保持一致。
@@ -66,7 +64,7 @@
 
 ## 避免事项
 
-- 生成器风格页面不要突然换成完全不同的状态管理方式，除非该前端目录本身已经这么做。
+- 单表页面不要突然换成完全不同的状态管理方式，除非该前端目录本身已经这么做。
 - 模块已使用字典时，不要把选项文案硬编码到页面里。
 - 不要让 API 函数名和路由段偏离后端约定。
 - 后端 BO/service 依赖 begin/end 参数时，不要从查询对象里删掉 `params` 和日期范围处理。

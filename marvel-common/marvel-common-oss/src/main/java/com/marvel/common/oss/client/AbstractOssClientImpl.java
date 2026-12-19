@@ -436,7 +436,7 @@ public abstract class AbstractOssClientImpl implements OssClient {
     public PutObjectResult bucketUpload(String bucket, String key, InputStream in, long contentLength, Options options) {
         Path tempFile = null;
         try {
-            tempFile = Files.createTempFile("ruoyi-oss-upload-", ".tmp");
+            tempFile = Files.createTempFile("marvel-oss-upload-", ".tmp");
             try (OutputStream out = Files.newOutputStream(tempFile)) {
                 in.transferTo(out);
             }

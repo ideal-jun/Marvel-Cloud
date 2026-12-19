@@ -1,11 +1,11 @@
 ---
-name: ruoyi-plus-ai-coding
-description: 在仓库内按代码生成器模板、项目 reference 文档和既有约定生成或修改代码。用于新增或修改 CRUD 模块、controller/service/mapper/BO/VO/entity、MyBatis-Plus/MPJ 查询、数据权限、缓存、翻译/JSON 增强、公共 common 模块能力、JavaDoc 注释，以及与后端接口配套的 Vue 3 + TypeScript 页面、types 和 api 文件；触发后应先按任务类型读取对应 references，再阅读目标模块真实代码和 generator 模板。
+name: marvel-cloud-ai-coding
+description: 在仓库内按同类业务实现、项目 reference 文档和既有约定生成或修改代码。用于新增或修改 CRUD 模块、controller/service/mapper/BO/VO/entity、MyBatis-Plus/MPJ 查询、数据权限、缓存、翻译/JSON 增强、公共 common 模块能力、JavaDoc 注释，以及与后端接口配套的 Vue 3 + TypeScript 页面、types 和 api 文件；触发后应先按任务类型读取对应 references，再阅读目标模块真实代码和现有业务实现。
 ---
 
-# RuoYi Plus AI 编码规范
+# Marvel-Cloud AI 编码规范
 
-先对齐代码生成器产物，再叠加仓库里真实业务代码已经形成的更强约定。
+先核对目标模块的实际调用链和相邻业务实现，再按项目约定修改。
 
 ## 适用场景
 
@@ -15,7 +15,7 @@ description: 在仓库内按代码生成器模板、项目 reference 文档和�
 - 根据新表结构补齐 entity、bo、vo、mapper、service、controller。
 - 修改已有模块的查询、校验、导入导出、数据权限、事务逻辑。
 - 修改 `marvel-common` 公共能力，例如 mybatis 查询构造器、translation、json enhance、excel、oss、redis、web 配置。
-- 修改 Cloud 专属能力，例如 `marvel-api` 远程契约、Dubbo provider/consumer、Gateway/Auth、Nacos 配置约定、Seata 分布式事务、服务间数据权限透传。
+- 修改 Cloud 专属能力，例如 `marvel-api` 远程契约、HTTP Interface、Gateway/Auth、Nacos 配置约定、服务间数据权限透传。
 - 补充或修正 JavaDoc 注释，尤其是公共 API、接口、BO/VO/Entity 字段、Mapper 默认方法、Service/Controller 方法。
 - 在系统、监控、工作流、demo 等模块内按现有约定扩展业务代码。
 - 为后端新增接口同步补前端 `api/types/index.vue` 骨架。
@@ -27,17 +27,17 @@ description: 在仓库内按代码生成器模板、项目 reference 文档和�
 - 基础框架升级、Spring Boot 主版本迁移。
 - 与当前分层明显不同的实验性模块。
 - 第三方中间件深度接入、基础设施改造。
-- 完全脱离 generator 体系的独立子系统。
+- 完全脱离同类模块体系的独立子系统。
 
 ## 执行流程
 
 1. 先判断任务类型，并按“文档读取规则”读取当前任务需要的 reference。
 2. 确认目标模块，优先复用同模块中最近似功能的写法；新增工具类或通用辅助方法前，执行“已有能力检索”。
-3. 新增标准 CRUD 代码前，先读取 `marvel-modules/ruoyi-gen/src/main/resources/fm/` 下的模板。
+3. 先参考 `marvel-modules/marvel-system` 下的 SysConfig 实现。
 4. 命名和分层保持与仓库一致：
    `domain` entity、`domain.bo`、`domain.vo`、`mapper`、`service`、`service.impl`、`controller`。
-5. 优先在生成器结构上扩展，不要自行发明新的分层。
-6. 修改 `marvel-system` 这类复杂模块前，先阅读同类现有实现，因为这些模块通常比生成器默认产物多出数据权限、联表、缓存、安全校验等逻辑。
+5. 优先在现有结构上扩展，不要自行发明新的分层。
+6. 修改 `marvel-system` 这类复杂模块前，先阅读同类现有实现，因为这些模块通常比标准 CRUD 实现多出数据权限、联表、缓存、安全校验等逻辑。
 7. 修改 `marvel-common` 公共模块前，先阅读同包接口、实现类和调用点，优先保持已有 API 语义与兼容性。
 8. 只补注释或文档时，不运行无关格式化，不重排 import，不改代码逻辑。
 
@@ -52,7 +52,7 @@ description: 在仓库内按代码生成器模板、项目 reference 文档和�
 使用本 skill 时，先按任务类型读取适用 reference，不一次性展开所有文档：
 
 - 后端 Java、Mapper、Service、Controller、BO、VO、Entity、权限、查询、公共模块或 JavaDoc 任务，先读 [references/backend.md](references/backend.md)。
-- Cloud 专属能力，例如 Dubbo 远程调用、`marvel-api` 契约、服务拆分、Gateway、Nacos、Seata 分布式事务、服务间数据权限透传，先读 [references/cloud.md](references/cloud.md)。
+- Cloud 专属能力，例如 HTTP Interface 远程调用、`marvel-api` 契约、服务拆分、Gateway、Nacos、服务间数据权限透传，先读 [references/cloud.md](references/cloud.md)。
 - 前端 Vue、TypeScript、api、types 或页面任务，先读 [references/frontend.md](references/frontend.md)。
 - 不确定任务边界、需要标准调用方式或需要对照典型场景时，再读 [references/examples.md](references/examples.md)。
 
@@ -64,13 +64,13 @@ reference 用来约束实现方式和自检范围；发生冲突时，仍以当�
 
 1. 当前模块内最近似业务代码。
 2. 当前仓库公共基础模块约定，例如 `common-mybatis`、`common-core`、`common-web`。
-3. 代码生成器模板。
+3. 同类业务实现。
 4. 通用 Spring Boot / MyBatis-Plus 习惯。
 
 也就是说：
 
 - 同模块已有成熟实现时，优先复用该实现。
-- 同模块没有现成代码时，再参考 generator 模板。
+- 同模块没有现成代码时，再参考现有业务实现。
 - 不要因为“更通用”就覆盖掉项目已形成的强约定。
 
 ## 后端规则
@@ -79,7 +79,7 @@ Java、MyBatis-Plus、BO/VO/entity、controller、mapper、service 的具体规�
 
 ## Cloud 规则
 
-Dubbo、`marvel-api`、Gateway/Auth、Nacos、Seata、服务间数据权限透传的具体规则见 [references/cloud.md](references/cloud.md)。
+HTTP Interface、`marvel-api`、Gateway/Auth、Nacos、服务间数据权限透传的具体规则见 [references/cloud.md](references/cloud.md)。
 
 ## 前端规则
 
@@ -99,7 +99,7 @@ Vue 3、TypeScript API 文件、生成式列表页、表单状态、字典和日
 
 ## 决策规则
 
-- 如果任务是围绕单表的标准 CRUD，尽量贴近生成器默认产物。
+- 如果任务是围绕单表的标准 CRUD，尽量贴近标准 CRUD 实现。
 - 如果目标模块已经存在自定义校验、数据权限、事务、缓存、Excel 导入导出、联表查询等逻辑，应在此基础上扩展，不要为了“简洁”把它们削平。
 - 如果附近 controller 接口已经带有权限、日志、防重、加密、分组校验等注解，新接口默认同步保持一致，除非有明确理由不这样做。
 - 如果 BO 或 VO 需要字段校验、翻译、Excel 注解，应优先参考同模块同用途对象，不要机械套通用注解。
@@ -118,7 +118,7 @@ Vue 3、TypeScript API 文件、生成式列表页、表单状态、字典和日
 - `src/main/java/.../service/impl/EntityServiceImpl.java`
 - `src/main/java/.../controller/EntityController.java`
 
-标准生成器模板通常对应：
+现有单表模块通常对应：
 
 - `fm/java/domain.java.ftl` -> entity
 - `fm/java/bo.java.ftl` -> bo
@@ -133,7 +133,7 @@ Vue 3、TypeScript API 文件、生成式列表页、表单状态、字典和日
 
 ### 1. 标准单表 CRUD
 
-优先按 generator 模板落骨架，再补校验、权限、导出、翻译等项目约定。
+优先按现有业务实现落骨架，再补校验、权限、导出、翻译等项目约定。
 
 ### 2. 强业务模块扩展
 
@@ -168,18 +168,18 @@ Vue 3、TypeScript API 文件、生成式列表页、表单状态、字典和日
 - 包路径和 `@RequestMapping` 与模块保持一致。
 - 权限标识遵循 `${module}:${business}:${action}`。
 - Mapper 继承 `BaseMapperPlus<Entity, Vo>`。
-- 手写 Service 注入 Mapper 时使用具体业务短名；代码生成器模板按类名首字母小写命名，例如 `SysRoleMapper` 生成 `sysRoleMapper`。
+- 手写 Service 注入 Mapper 时使用具体业务短名；同类业务实现按类名首字母小写命名，例如 `SysRoleMapper` 生成 `sysRoleMapper`。
 - Service 按场景返回 `PageResult` 或 `List<Vo>`。
 - 查询代码优先使用 `QueryBuilder.lambda(...)` 构造 `LambdaQueryWrapper`，复杂模块沿用 `QueryBuilder.lambdaJoin(...)` 的 MPJ 联表风格。
 - 公共 Mapper 链式能力优先沿用 `QueryBuilder.lambda(...)`、`QueryBuilder.lambdaJoin(...)`、`LambdaCrudChainWrapper`、`LambdaQueryBuilder`、`LambdaJoinQueryBuilder`、`LambdaQueryCondition` 的 `IfPresent` / `IfText` / `IfNotEmpty` 风格。
 - 翻译能力优先沿用 `TranslationInterface` + `@TranslationType` + `@Translation`，批量翻译实现 `translationBatch`，避免退化成逐条查询。
 - JSON 响应增强优先沿用 `JsonFieldProcessor` 的 `collect` / `prepare` / `process` 三阶段模型。
-- Cloud 服务间调用优先通过 `marvel-api-*` 的 `RemoteXxxService` 契约和 `@DubboReference` / `@DubboService`，不要跨模块直接注入对方 mapper/service。
-- 涉及跨服务写入、文件上传、消息推送、工作流联动时检查是否需要 `@GlobalTransactional`、Dubbo 降级 `mock/stub`、数据权限上下文透传和 Nacos/Gateway 配置。
+- 服务间通过 `marvel-api-*` 中的 HTTP Interface 复用业务 Controller，避免跨模块注入其他服务的 Mapper。
+- 跨服务写入检查超时、幂等、补偿及数据权限。
 - BO 使用 `@AutoMapper(target = Entity.class, reverseConvertGenerate = false)`。
 - VO 使用 `@AutoMapper(target = Entity.class)`。
 - 前端 API 路径与后端路由完全对应。
-- 前端列表页优先沿用 generator 模板里的 `useLoading`、`useSearchReset`、`useTableSelection`、`useFormDialog`、`useDateRangeQuery`、`modal.confirm`、`requestDownload`、`useDict`、`pagination` 等工具。
+- 配套 Vuetify 管理页面优先复用 ListPageLayout、ProSearchPanel 和 ProTable，参照前端 AGENTS.md。
 
 ## 推荐提问方式
 
@@ -193,5 +193,5 @@ Vue 3、TypeScript API 文件、生成式列表页、表单状态、字典和日
 
 例如：
 
-- 使用 `$ruoyi-plus-ai-coding` 在 `system` 模块新增一个标准单表 CRUD，参考 `SysConfig` 与 generator 模板。
-- 使用 `$ruoyi-plus-ai-coding` 修改 `workflow/category` 的查询和导出逻辑，保持现有模块风格。
+- 使用 `$marvel-cloud-ai-coding` 在 `system` 模块新增一个标准单表 CRUD，参考 `SysConfig` 与现有业务实现。
+- 使用 `$marvel-cloud-ai-coding` 修改 `workflow/category` 的查询和导出逻辑，保持现有模块风格。

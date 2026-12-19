@@ -217,20 +217,17 @@ xss:
     - /system/notice
     - /warm-flow/save-json
 
+marvel:
+  name: Marvel-Cloud
+
 # 接口文档配置
 springdoc:
   api-docs:
-    # 是否开启接口文档
     enabled: true
   info:
-    # 标题
-    title: '标题：RuoYi-Cloud-Plus微服务权限管理系统_接口文档'
-    # 描述
-    description: '描述：微服务权限管理系统, 具体包括XXX,XXX模块...'
-    # 版本
-    version: '版本号：系统版本...'
-    # 作者信息
+    title: '${marvel.name} 接口文档'
+    description: '认证、系统管理、资源与工作流服务接口'
+    version: '6.1.0'
     contact:
-      name: Lion Li
-      email: crazylionli@163.com
-      url: https://gitee.com/dromara/RuoYi-Cloud-Plus
+      name: '${marvel.name}'
+      url: https://github.com/ideal-jun/Marvel-Cloud
