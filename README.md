@@ -12,11 +12,18 @@
 
 ## 本地运行
 
-1. 准备 JDK 21、MySQL、Redis、Nacos 和所需的对象存储服务。新建数据库时导入 [系统脚本](script/sql/ry-cloud.sql) 和 [工作流脚本](script/sql/ry-workflow.sql)。已有数据库请先核对版本，避免重复初始化。
+1. 准备 JDK 21、MySQL、Redis、Nacos 和所需的对象存储服务。新建数据库时导入 [系统脚本](script/sql/marvel-cloud.sql) 和 [工作流脚本](script/sql/marvel-workflow.sql)。已有数据库请先核对版本，避免重复初始化。
 2. 按 [Nacos 配置说明](script/config/nacos/README.md) 发布七个 YAML 文件。按环境设置连接信息和密钥。`application-common.yml` 的 `marvel.name` 控制登录欢迎语和接口文档名称。
 3. 在项目根目录执行 `./mvnw -Pdev clean package`。Windows 使用 `.\mvnw.cmd -Pdev clean package`。
 4. 分别启动五个服务的可执行 JAR。系统、资源和工作流位于 `marvel-modules`，认证和网关位于根目录。例如 `java -jar marvel-modules/marvel-system/target/marvel-system.jar`。
 5. 在 Nacos 确认五个实例健康。通过网关访问 `GET /auth/code` 验证验证码接口。
+
+## 环境配置与初始化
+
+- MySQL 分别建立 `marvel-cloud` 和 `marvel-workflow` 两个库，使用 utf8mb4。将同名 SQL 导入对应库。已有数据先备份，导入新库并核对行数后再切换 Nacos 数据源。
+- 使用 Docker Compose 时，将 [环境变量示例](script/docker/.env.example) 复制为同目录的 `.env`，填入独立密码与 Nacos 认证参数。Redis 由 Compose 注入密码，单独启动时也要配置认证。
+- Nacos 模板中的占位符由 Java 进程解析。Compose 为容器注入变量。本地启动 Java 时需提供对应环境变量，或在受控环境中发布已填好连接参数的配置。不要将真实凭据提交到仓库。
+- 新建 MinIO 存储桶 `marvel`，按业务需要设置访问策略。使用有效凭据替换 `sys_oss_config` 中 MinIO 的 `CHANGE_ME`，确认服务端点和访问域名正确后启动资源服务。迁移已有存储时先复制对象，再核对文件 URL 和权限。
 
 ## 服务间 HTTP 调用
 

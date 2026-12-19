@@ -1,3 +1,10 @@
+x-marvel-env: &marvel-env
+  MONITOR_USERNAME: ${MONITOR_USERNAME:?Set MONITOR_USERNAME}
+  MONITOR_PASSWORD: ${MONITOR_PASSWORD:?Set MONITOR_PASSWORD}
+  RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?Set RABBITMQ_DEFAULT_USER}
+  RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?Set RABBITMQ_DEFAULT_PASS}
+  REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
+
 services:
   mysql:
     image: mysql:8.4.9
@@ -6,9 +13,9 @@ services:
       # 时区上海
       TZ: Asia/Shanghai
       # root 密码
-      MYSQL_ROOT_PASSWORD: ruoyi123
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
       # 初始化数据库
-      MYSQL_DATABASE: ry-cloud
+      MYSQL_DATABASE: marvel-cloud
     ports:
       - "3306:3306"
     volumes:
@@ -39,9 +46,9 @@ services:
       JVM_XMS: 256m
       JVM_XMX: 512m
       # 认证相关密钥 自行替换
-      NACOS_AUTH_TOKEN: rE7bYayhpvduYwCxuhckybEPDXyna6xwm5m7MZjtjrdXjVxAbXAMccXHyaJvB346
-      NACOS_AUTH_IDENTITY_KEY: ruoyi-vue-plus-key
-      NACOS_AUTH_IDENTITY_VALUE: ruoyi-vue-plus-value
+      NACOS_AUTH_TOKEN: ${NACOS_AUTH_TOKEN:?Set NACOS_AUTH_TOKEN}
+      NACOS_AUTH_IDENTITY_KEY: ${NACOS_AUTH_IDENTITY_KEY:?Set NACOS_AUTH_IDENTITY_KEY}
+      NACOS_AUTH_IDENTITY_VALUE: ${NACOS_AUTH_IDENTITY_VALUE:?Set NACOS_AUTH_IDENTITY_VALUE}
     volumes:
       - /docker/nacos/logs/:/home/nacos/logs
       # 默认单机模式 使用 mysql 等按 nacos 文档在配置文件内修改 所有配置均可在配置文件修改
@@ -61,7 +68,7 @@ services:
       - /docker/redis/conf:/redis/config
       # 数据文件
       - /docker/redis/data/:/redis/data/
-    command: "redis-server /redis/config/redis.conf"
+    command: ["redis-server", "/redis/config/redis.conf", "--requirepass", "${REDIS_PASSWORD:?Set REDIS_PASSWORD}"]
     privileged: true
     network_mode: "host"
 
@@ -78,9 +85,9 @@ services:
       # 时区上海
       TZ: Asia/Shanghai
       # 管理后台用户名
-      MINIO_ROOT_USER: ruoyi
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
       # 管理后台密码，最小8个字符
-      MINIO_ROOT_PASSWORD: ruoyi123
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
       # https需要指定域名
       #MINIO_SERVER_URL: "https://xxx.com:9000"
       #MINIO_BROWSER_REDIRECT_URL: "https://xxx.com:9001"
@@ -124,6 +131,7 @@ services:
     image: marvel/marvel-gateway:6.1.0
     container_name: marvel-gateway
     environment:
+      <<: *marvel-env
       # 时区上海
       TZ: Asia/Shanghai
     ports:
@@ -138,6 +146,7 @@ services:
     image: marvel/marvel-auth:6.1.0
     container_name: marvel-auth
     environment:
+      <<: *marvel-env
       # 时区上海
       TZ: Asia/Shanghai
     ports:
@@ -152,6 +161,8 @@ services:
     image: marvel/marvel-system:6.1.0
     container_name: marvel-system
     environment:
+      <<: *marvel-env
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
       # 时区上海
       TZ: Asia/Shanghai
     ports:
@@ -166,6 +177,8 @@ services:
     image: marvel/marvel-resource:6.1.0
     container_name: marvel-resource
     environment:
+      <<: *marvel-env
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
       # 时区上海
       TZ: Asia/Shanghai
     ports:
@@ -180,6 +193,8 @@ services:
     image: marvel/marvel-workflow:6.1.0
     container_name: marvel-workflow
     environment:
+      <<: *marvel-env
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
       # 时区上海
       TZ: Asia/Shanghai
     ports:
@@ -243,8 +258,8 @@ services:
     build:
       context: ./rabbitmq
     environment:
-      RABBITMQ_DEFAULT_USER: ruoyi
-      RABBITMQ_DEFAULT_PASS: ruoyi123
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?Set RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?Set RABBITMQ_DEFAULT_PASS}
     ports:
       - "15672:15672" # 管理界面端口
       - "5672:5672"   # api 端口
