@@ -11,16 +11,16 @@ server:
 spring:
   http:
     serviceclient:
-      ruoyi-system:
-        base-url: lb://ruoyi-system
+      marvel-system:
+        base-url: lb://marvel-system
         connect-timeout: 2s
         read-timeout: 3s
-      ruoyi-resource:
-        base-url: lb://ruoyi-resource
+      marvel-resource:
+        base-url: lb://marvel-resource
         connect-timeout: 2s
         read-timeout: 5s
-      ruoyi-workflow:
-        base-url: lb://ruoyi-workflow
+      marvel-workflow:
+        base-url: lb://marvel-workflow
         connect-timeout: 2s
         read-timeout: 10s
   threads:
@@ -76,7 +76,7 @@ spring:
           userpassword: 123456
     bus:
       id: ${spring.application.name}
-      base-packages: org.dromara.**.event
+      base-packages: com.marvel.**.event
   # 消息总线 也可以使用 kafka 参考 spring-cloud-bus 用法
   rabbitmq:
     host: localhost
@@ -99,7 +99,7 @@ spring:
 # redisson 配置
 redisson:
   # redis key前缀
-  keyPrefix:
+  keyPrefix: marvel
   # 线程池数量
   threads: 4
   # Netty线程池数量
@@ -170,12 +170,12 @@ sa-token:
 mybatis-plus:
   # 自定义配置 是否全局开启逻辑删除 关闭后 所有逻辑删除功能将失效
   enableLogicDelete: true
-  # 多包名使用 例如 org.dromara.**.mapper,org.xxx.**.mapper
-  mapperPackage: org.dromara.**.mapper
+  # 多包名使用 例如 com.marvel.**.mapper,org.xxx.**.mapper
+  mapperPackage: com.marvel.**.mapper
   # 对应的 XML 文件位置
   mapperLocations: classpath*:mapper/**/*Mapper.xml
   # 实体扫描，多个package用逗号或者分号分隔
-  typeAliasesPackage: org.dromara.**.domain
+  typeAliasesPackage: com.marvel.**.domain
   global-config:
     dbConfig:
       # 主键类型

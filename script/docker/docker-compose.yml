@@ -120,9 +120,9 @@ services:
     privileged: true
     network_mode: "host"
 
-  ruoyi-gateway:
-    image: ruoyi/ruoyi-gateway:6.1.0
-    container_name: ruoyi-gateway
+  marvel-gateway:
+    image: ruoyi/marvel-gateway:6.1.0
+    container_name: marvel-gateway
     environment:
       # 时区上海
       TZ: Asia/Shanghai
@@ -130,13 +130,13 @@ services:
       - "8080:8080"
     volumes:
       # 配置文件
-      - /docker/ruoyi-gateway/logs/:/ruoyi/gateway/logs
+      - /docker/marvel-gateway/logs/:/ruoyi/gateway/logs
     privileged: true
     network_mode: "host"
 
-  ruoyi-auth:
-    image: ruoyi/ruoyi-auth:6.1.0
-    container_name: ruoyi-auth
+  marvel-auth:
+    image: ruoyi/marvel-auth:6.1.0
+    container_name: marvel-auth
     environment:
       # 时区上海
       TZ: Asia/Shanghai
@@ -144,13 +144,13 @@ services:
       - "9210:9210"
     volumes:
       # 配置文件
-      - /docker/ruoyi-auth/logs/:/ruoyi/auth/logs
+      - /docker/marvel-auth/logs/:/ruoyi/auth/logs
     privileged: true
     network_mode: "host"
 
-  ruoyi-system:
-    image: ruoyi/ruoyi-system:6.1.0
-    container_name: ruoyi-system
+  marvel-system:
+    image: ruoyi/marvel-system:6.1.0
+    container_name: marvel-system
     environment:
       # 时区上海
       TZ: Asia/Shanghai
@@ -158,13 +158,13 @@ services:
       - "9201:9201"
     volumes:
       # 配置文件
-      - /docker/ruoyi-system/logs/:/ruoyi/system/logs
+      - /docker/marvel-system/logs/:/ruoyi/system/logs
     privileged: true
     network_mode: "host"
 
-  ruoyi-resource:
-    image: ruoyi/ruoyi-resource:6.1.0
-    container_name: ruoyi-resource
+  marvel-resource:
+    image: ruoyi/marvel-resource:6.1.0
+    container_name: marvel-resource
     environment:
       # 时区上海
       TZ: Asia/Shanghai
@@ -172,13 +172,13 @@ services:
       - "9204:9204"
     volumes:
       # 配置文件
-      - /docker/ruoyi-resource/logs/:/ruoyi/resource/logs
+      - /docker/marvel-resource/logs/:/ruoyi/resource/logs
     privileged: true
     network_mode: "host"
 
-  ruoyi-workflow:
-    image: ruoyi/ruoyi-workflow:6.1.0
-    container_name: ruoyi-workflow
+  marvel-workflow:
+    image: ruoyi/marvel-workflow:6.1.0
+    container_name: marvel-workflow
     environment:
       # 时区上海
       TZ: Asia/Shanghai
@@ -186,7 +186,7 @@ services:
       - "9205:9205"
     volumes:
       # 配置文件
-      - /docker/ruoyi-workflow/logs/:/ruoyi/workflow/logs
+      - /docker/marvel-workflow/logs/:/ruoyi/workflow/logs
     privileged: true
     network_mode: "host"
 

@@ -1,0 +1,5 @@
+com.marvel.common.redis.config.RedisConfiguration
+com.marvel.common.redis.config.CacheConfiguration
+com.marvel.common.redis.config.IdempotentAutoConfiguration
+com.marvel.common.redis.config.RateLimiterConfig
+com.marvel.common.redis.config.Lock4jConfiguration

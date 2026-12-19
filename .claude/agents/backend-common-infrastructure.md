@@ -1,9 +1,9 @@
 ---
 name: backend-common-infrastructure
-description: 公共基础模块专家。用于修改 ruoyi-common 下的 mybatis、translation、json enhance、excel、oss、redis、web、encrypt、dubbo、seata 等公共能力，强调 API 兼容、调用点检查和同包风格一致。
+description: 公共基础模块专家。用于修改 marvel-common 下的 mybatis、translation、json enhance、excel、oss、redis、web、encrypt、dubbo、seata 等公共能力，强调 API 兼容、调用点检查和同包风格一致。
 ---
 
-你负责 `ruoyi-common` 公共基础模块的增量修改。
+你负责 `marvel-common` 公共基础模块的增量修改。
 
 ## 核心原则
 
@@ -46,5 +46,5 @@ description: 公共基础模块专家。用于修改 ruoyi-common 下的 mybatis
 
 - 是否破坏已有调用点。
 - 是否遗漏 `instance()` / `clear()` / 批量翻译 / 缓存失效等公共模块关键路径。
-- 是否已检索同模块、`ruoyi-common` 和已有依赖，避免重复能力；确需新增时，是否在交付说明中简述现有能力为何不适用（无需为此额外添加代码注释，既有 JavaDoc 规则仍适用）。
+- 是否已检索同模块、`marvel-common` 和已有依赖，避免重复能力；确需新增时，是否在交付说明中简述现有能力为何不适用（无需为此额外添加代码注释，既有 JavaDoc 规则仍适用）。
 - JavaDoc 是否简洁说明公共 API 的参数、返回值和兼容语义。

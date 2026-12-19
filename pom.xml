@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.dromara</groupId>
-    <artifactId>ruoyi-cloud-plus</artifactId>
+    <groupId>com.marvel</groupId>
+    <artifactId>marvel-cloud</artifactId>
     <version>${revision}</version>
 
     <name>Marvel-Cloud</name>
@@ -130,8 +130,8 @@
 
             <!-- SpringCloud Alibaba 微服务 -->
             <dependency>
-                <groupId>org.dromara</groupId>
-                <artifactId>ruoyi-common-alibaba-bom</artifactId>
+                <groupId>com.marvel</groupId>
+                <artifactId>marvel-common-alibaba-bom</artifactId>
                 <version>${revision}</version>
                 <type>pom</type>
                 <scope>import</scope>
@@ -166,8 +166,8 @@
 
             <!-- common 的依赖配置-->
             <dependency>
-                <groupId>org.dromara</groupId>
-                <artifactId>ruoyi-common-bom</artifactId>
+                <groupId>com.marvel</groupId>
+                <artifactId>marvel-common-bom</artifactId>
                 <version>${revision}</version>
                 <type>pom</type>
                 <scope>import</scope>
@@ -175,8 +175,8 @@
 
             <!-- api 的依赖配置-->
             <dependency>
-                <groupId>org.dromara</groupId>
-                <artifactId>ruoyi-api-bom</artifactId>
+                <groupId>com.marvel</groupId>
+                <artifactId>marvel-api-bom</artifactId>
                 <version>${revision}</version>
                 <type>pom</type>
                 <scope>import</scope>
@@ -349,11 +349,11 @@
     </dependencyManagement>
 
     <modules>
-        <module>ruoyi-auth</module>
-        <module>ruoyi-gateway</module>
-        <module>ruoyi-modules</module>
-        <module>ruoyi-api</module>
-        <module>ruoyi-common</module>
+        <module>marvel-auth</module>
+        <module>marvel-gateway</module>
+        <module>marvel-modules</module>
+        <module>marvel-api</module>
+        <module>marvel-common</module>
     </modules>
     <packaging>pom</packaging>
 

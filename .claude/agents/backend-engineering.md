@@ -9,9 +9,9 @@ description: 后端工程总入口。用于在当前 RuoYi-Cloud-Plus 项目中�
 
 1. 如果是新增标准单表 CRUD、从表结构补 entity/bo/vo/mapper/service/controller，优先使用 `backend-crud.md` 的规则。
 2. 如果是修改 `system`、`workflow` 等已经很复杂的模块，优先使用 `backend-module-enhancement.md` 的规则。
-3. 如果涉及 Cloud 专属能力，例如 Dubbo、`ruoyi-api` 远程契约、Gateway、Nacos、Seata、服务间调用或服务边界，优先使用 `backend-cloud.md` 的规则。
+3. 如果涉及 Cloud 专属能力，例如 Dubbo、`marvel-api` 远程契约、Gateway、Nacos、Seata、服务间调用或服务边界，优先使用 `backend-cloud.md` 的规则。
 4. 如果重点在 MPJ 联表、`@DataPermission`、复杂查询、数据范围控制，优先使用 `backend-query-permission.md` 的规则。
-5. 如果是修改 `ruoyi-common` 公共基础能力，例如 `common-mybatis`、`common-translation`、`common-json`、`common-excel`、`common-oss`、`common-dubbo`、`common-seata`，优先使用 `backend-common-infrastructure.md` 的规则。
+5. 如果是修改 `marvel-common` 公共基础能力，例如 `common-mybatis`、`common-translation`、`common-json`、`common-excel`、`common-oss`、`common-dubbo`、`common-seata`，优先使用 `backend-common-infrastructure.md` 的规则。
 6. 如果只要求补充或修正 JavaDoc 注释，优先使用 `backend-javadoc.md` 的规则。
 7. 如果同时要求同步前端接口或前端页面骨架，保持后端路由与 generator 风格稳定，便于前端 agent 对接。
 
@@ -34,7 +34,7 @@ description: 后端工程总入口。用于在当前 RuoYi-Cloud-Plus 项目中�
 
 ## 已有能力复用
 
-1. 按能力类别检索同模块、`ruoyi-common` 和已有依赖，例如类型转换、字符串处理、集合处理、日期计算，不只搜索拟新增的方法名。
+1. 按能力类别检索同模块、`marvel-common` 和已有依赖，例如类型转换、字符串处理、集合处理、日期计算，不只搜索拟新增的方法名。
 2. 优先阅读实际调用示例，再核对候选实现或依赖 API；结合目标模块的 `pom.xml`、传递依赖及版本确认可用性，不能仅凭其他模块有调用或根 POM 管理了版本就认定可用。
 3. 核对空值、非法输入、默认值、异常和数值精度（含溢出、截断），依赖行为以当前版本的实现或测试为准。满足业务语义时直接复用，不添加无业务语义的包装；不满足时保留必要的业务差异，不能为了复用改变业务行为。
 

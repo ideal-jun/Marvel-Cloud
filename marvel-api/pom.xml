@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.marvel</groupId>
+        <artifactId>marvel-cloud</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <modules>
+        <module>marvel-api-bom</module>
+        <module>marvel-api-system</module>
+        <module>marvel-api-resource</module>
+        <module>marvel-api-workflow</module>
+    </modules>
+
+    <artifactId>marvel-api</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        marvel-api系统接口
+    </description>
+
+</project>

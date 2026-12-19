@@ -1,0 +1,6 @@
+com.marvel.common.translation.config.TranslationConfig
+com.marvel.common.translation.core.impl.DeptNameTranslationImpl
+com.marvel.common.translation.core.impl.DictTypeTranslationImpl
+com.marvel.common.translation.core.impl.OssUrlTranslationImpl
+com.marvel.common.translation.core.impl.UserNameTranslationImpl
+com.marvel.common.translation.core.impl.NicknameTranslationImpl

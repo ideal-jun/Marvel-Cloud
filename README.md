@@ -4,7 +4,7 @@
 
 ### 服务间 HTTP 调用
 
-在 `ruoyi-api` 的 HTTP Interface 中声明调用方需要的方法。服务端由业务 Controller 提供对应路由，调用方通过 Nacos 服务名直连，无需网关前缀。例如前端调用 `/system/config/configKey/{configKey}`，`ConfigApi` 直接调用 `/config/configKey/{configKey}`。两者共用同一个 Controller 方法和 `R<T>` 响应。调用方通过 `checkedData()` 检查业务状态并取值，避免把业务错误当成空结果。
+在 `marvel-api` 的 HTTP Interface 中声明调用方需要的方法。服务端由业务 Controller 提供对应路由，调用方通过 Nacos 服务名直连，无需网关前缀。例如前端调用 `/system/config/configKey/{configKey}`，`ConfigApi` 直接调用 `/config/configKey/{configKey}`。两者共用同一个 Controller 方法和 `R<T>` 响应。调用方通过 `checkedData()` 检查业务状态并取值，避免把业务错误当成空结果。
 
 - 网关和 HTTP Interface 使用 Sa-Token 的 Same-Token，业务服务统一校验，用户权限由原有权限注解控制。所有服务共享信任，Same-Token 不区分网关和具体调用方。
 - 登录密码由 System 完成 BCrypt 比对，响应和登录会话均不包含密码哈希。服务之间传输登录凭据，部署时使用受保护的内网和 TLS。

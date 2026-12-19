@@ -1,0 +1,7 @@
+{
+  "com.marvel.common.redis.annotation.RateLimiter@key": {
+    "method": {
+      "parameters": true
+    }
+  }
+}

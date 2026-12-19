@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.marvel</groupId>
+        <artifactId>marvel-api</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>marvel-api-system</artifactId>
+
+    <description>
+        marvel-api-system系统接口模块
+    </description>
+
+    <dependencies>
+
+        <!-- Marvel Common JSON-->
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-json</artifactId>
+        </dependency>
+
+        <!-- 字典导出注解仅由系统服务使用，不向其他调用方传递 Excel 依赖 -->
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-excel</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+    </dependencies>
+
+</project>

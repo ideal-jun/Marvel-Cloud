@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.marvel</groupId>
+        <artifactId>marvel-modules</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>marvel-system</artifactId>
+
+    <description>
+        marvel-system系统模块
+    </description>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-nacos</artifactId>
+        </dependency>
+
+        <!-- Marvel Common Log -->
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-log</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-service-impl</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-doc</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-mybatis</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-http</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-redis</artifactId>
+        </dependency>
+
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-security</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-translation</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-sensitive</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-encrypt</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-common-excel</artifactId>
+        </dependency>
+
+        <!-- Marvel Api System -->
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-api-system</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-api-resource</artifactId>
+        </dependency>
+
+        <!-- Marvel Api System -->
+        <dependency>
+            <groupId>com.marvel</groupId>
+            <artifactId>marvel-api-workflow</artifactId>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
