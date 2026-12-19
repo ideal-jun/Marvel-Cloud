@@ -8,8 +8,8 @@
     <artifactId>ruoyi-cloud-plus</artifactId>
     <version>${revision}</version>
 
-    <name>Mrvel-Cloud</name>
-    <description>Mrvel-Cloud 微服务后台管理系统</description>
+    <name>Marvel-Cloud</name>
+    <description>Marvel-Cloud 微服务后台管理系统</description>
 
     <properties>
         <!-- 项目基础配置 -->

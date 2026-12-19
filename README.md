@@ -1,4 +1,4 @@
-# Mrvel-Cloud
+# Marvel-Cloud
 
 > 本项目基于 [RuoYi-Cloud-Plus 6.1.0](https://gitee.com/dromara/RuoYi-Cloud-Plus)，保留网关、认证、系统、资源及工作流五个独立服务。配置使用 Nacos 的 public 命名空间和 DEFAULT_GROUP 分组，发布 script/config/nacos 下的七个 YAML 文件。新建 MySQL 环境仅需导入 ry-cloud.sql 和 ry-workflow.sql。上游历史升级脚本仅供参考，请勿直接重放已移除模块的 SQL。
 
