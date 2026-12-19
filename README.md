@@ -33,6 +33,10 @@
 - 登录密码由 System 完成 BCrypt 比对，响应和登录会话均不包含密码哈希。服务之间传输登录凭据，部署时使用受保护的内网和 TLS。
 - 网关通配路由覆盖服务方法，文档中的隐藏标记仅用于控制展示。部署前应确认网关开放范围，防止普通账号访问管理操作。
 
+## 配套前端
+
+[Marvel Admin Vuetify](https://github.com/ideal-jun/marvel-admin-vuetify) 通过网关访问系统管理、资源和工作流服务。前后端联调步骤见[启动与运维指南](https://github.com/ideal-jun/marvel-admin-vuetify/blob/codex/trim-cloud/docs/operations.md)。
+
 ## 开源许可
 
-本项目基于 [RuoYi-Cloud-Plus 6.1.0](https://gitee.com/dromara/RuoYi-Cloud-Plus) 改造，原作者与许可信息见 [LICENSE](LICENSE)。
+Marvel-Cloud 采用 [MIT 许可](LICENSE)。分发时请保留许可证中的全部版权声明。
